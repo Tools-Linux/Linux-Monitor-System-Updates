@@ -1,28 +1,31 @@
 # Linux-Monitor System Updates
 
-Module Linux-Monitor pour planifier les mises à jour système et redémarrer uniquement quand Debian/Ubuntu signale qu'un redémarrage est requis.
+> 🇫🇷 **Français** : [Lire la documentation en français (README.fr.md)](README.fr.md)
 
-## Fonctionnalités
+Official **Linux-Monitor** module to schedule system updates and reboot only when Debian/Ubuntu signals that a reboot is required.
 
-- Mises à jour APT quotidiennes ou hebdomadaires, à une heure configurable.
-- Minuteur systemd persistant et décalage aléatoire pour éviter les démarrages simultanés.
-- Redémarrage automatique activé par défaut uniquement si `/var/run/reboot-required` existe après la mise à jour.
-- Lancement manuel des mises à jour depuis le Dashboard, sans redémarrage automatique.
-- La version installée et proposée par le Dashboard correspond au tag de la dernière Release GitHub publiée.
+## Features
+
+- Daily or weekly APT updates at a configurable time.
+- Persistent `systemd` timer with randomized delay to avoid simultaneous runs across servers.
+- Automatic reboot enabled by default only if `/var/run/reboot-required` exists after the update.
+- Manual update trigger from the Dashboard without automatic reboot.
+- **Discord webhook alerts**: notifications after an APT run (success, failure, or reboot required), with an optional dedicated webhook URL.
+- Installed and available versions in the Dashboard match the latest published GitHub Release tag.
 
 ## Installation
 
-Depuis Linux-Monitor : **Modules → Linux-Monitor System Updates → Installer**.
+From Linux-Monitor: **Modules → Linux-Monitor System Updates → Install**.
 
-Installation autonome sur Debian/Ubuntu :
+Standalone installation on Debian/Ubuntu:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Tools-Linux/Linux-Monitor-System-Updates/main/install.sh | sudo bash
 ```
 
-La première installation active la planification quotidienne à 03:00. Les mises à jour utilisent `apt-get upgrade --with-new-pkgs`; elles n'effectuent pas de mise à niveau de distribution.
+Initial installation enables daily scheduling at 03:00. Updates use `apt-get upgrade --with-new-pkgs`; they do not perform distribution upgrades.
 
-## Commandes
+## Commands
 
 ```bash
 sudo linux-monitor-system-updates status
@@ -31,10 +34,14 @@ sudo linux-monitor-system-updates configure \
   --enabled true --schedule weekly --time 03:00 --reboot-if-required true
 ```
 
-Les journaux du minuteur sont consultables avec :
+Timer logs can be viewed with:
 
 ```bash
 journalctl -u linux-monitor-system-updates.service
 ```
 
-Le module est prévu pour Debian et Ubuntu avec systemd et APT. La désinstallation supprime sa configuration et ses unités systemd.
+This module is designed for Debian and Ubuntu with `systemd` and `APT`. Uninstalling removes its configuration and `systemd` units.
+
+## Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [SECURITY.md](SECURITY.md).
