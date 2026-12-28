@@ -45,3 +45,8 @@ Le module est prévu pour Debian et Ubuntu avec systemd et APT. La désinstallat
 ## Contribuer
 
 Les contributions sont les bienvenues ! Consultez [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) et [SECURITY.md](SECURITY.md).
+---
+
+## Licence
+
+Copyright © 2026 **Tools-Linux**. Distribué sous licence [MIT](LICENSE).

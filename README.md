@@ -45,3 +45,8 @@ This module is designed for Debian and Ubuntu with `systemd` and `APT`. Uninstal
 ## Contributing
 
 Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [SECURITY.md](SECURITY.md).
+---
+
+## License
+
+Copyright © 2026 **Tools-Linux**. Licensed under the [MIT License](LICENSE).
